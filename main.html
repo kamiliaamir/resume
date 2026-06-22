@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wan Kiasatina Kamilia · IT Developer (Networking)</title>
+  <!-- Google Font & Professional Color Palette -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f7fc;  /* soft professional background */
+      color: #1e2a3a;
+      padding: 2rem 1rem;
+      line-height: 1.5;
+    }
+
+    .resume-card {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- HEADER / PERSONAL INFO (professional gradient) ---- */
+    .header-gradient {
+      background: linear-gradient(145deg, #0b2a4a 0%, #1a3f5f 100%);
+      padding: 2rem 2.5rem;
+      color: white;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .name-title h1 {
+      font-weight: 700;
+      font-size: 2.4rem;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.25rem;
+    }
+
+    .name-title .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+      color: #d6e6ff;
+      border: 1px solid rgba(255,255,255,0.1);
+      margin-top: 0.25rem;
+    }
+
+    .contact-info {
+      text-align: right;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      background: rgba(255,255,255,0.06);
+      padding: 0.75rem 1.25rem;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-info div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .contact-info i {
+      font-style: normal;
+      opacity: 0.8;
+    }
+
+    .contact-info .separator {
+      opacity: 0.3;
+      margin: 0 6px;
+    }
+
+    /* ---- MAIN LAYOUT: 2 columns ---- */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr;
+      gap: 0;
+      background: #f9fbfd;
+    }
+
+    /* ---- LEFT SIDEBAR (skills, other, extra) ---- */
+    .sidebar {
+      background: #f0f4fa;
+      padding: 2rem 1.8rem;
+      border-right: 1px solid #e2eaf2;
+    }
+
+    .sidebar-section {
+      margin-bottom: 2rem;
+    }
+
+    .sidebar-section h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #2c4b6b;
+      font-weight: 700;
+      border-bottom: 2px solid rgba(26, 63, 95, 0.15);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      background: white;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1a3f5f;
+      margin: 0.2rem 0.2rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+      border: 1px solid #dce6ef;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .text-muted {
+      color: #2b4b6a;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .text-muted strong {
+      color: #0b2a4a;
+      font-weight: 600;
+    }
+
+    .extra-item {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      align-items: baseline;
+    }
+
+    .extra-item .emoji-bullet {
+      color: #1a4b7a;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .activity-item {
+      background: white;
+      border-radius: 12px;
+      padding: 0.7rem 1rem;
+      margin-bottom: 0.7rem;
+      border-left: 4px solid #2c5a7a;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      font-size: 0.9rem;
+    }
+
+    .activity-item strong {
+      display: block;
+      color: #0b2a4a;
+      font-weight: 600;
+    }
+
+    .activity-item .sub {
+      font-size: 0.8rem;
+      color: #2f5575;
+      opacity: 0.8;
+    }
+
+    /* ---- RIGHT CONTENT (experience, education) ---- */
+    .content {
+      padding: 2rem 2.2rem;
+      background: white;
+    }
+
+    .content-section {
+      margin-bottom: 2.2rem;
+    }
+
+    .content-section h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #1f4a6b;
+      font-weight: 700;
+      border-bottom: 2px solid #e6eef6;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .content-section h3 span {
+      background: #1a3f5f;
+      color: white;
+      font-size: 0.7rem;
+      border-radius: 40px;
+      padding: 0.1rem 0.8rem;
+      letter-spacing: 0.3px;
+    }
+
+    .exp-item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px dashed #e9eff5;
+      padding-bottom: 1.2rem;
+    }
+
+    .exp-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .exp-left {
+      min-width: 150px;
+      font-weight: 600;
+      color: #1f4a6b;
+      font-size: 0.9rem;
+    }
+
+    .exp-left .date {
+      font-weight: 400;
+      color: #4d6e8a;
+      font-size: 0.8rem;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .exp-right {
+      flex: 1;
+    }
+
+    .exp-right .title {
+      font-weight: 700;
+      color: #0b2a4a;
+      font-size: 1rem;
+    }
+
+    .exp-right .org {
+      font-weight: 500;
+      color: #2c5a7a;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-right .desc {
+      font-size: 0.9rem;
+      color: #1f374f;
+    }
+
+    .edu-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .edu-item .inst {
+      font-weight: 700;
+      color: #0b2a4a;
+      font-size: 1.05rem;
+    }
+
+    .edu-item .degree {
+      font-weight: 600;
+      color: #1f4a6b;
+      font-size: 0.95rem;
+      margin: 0.1rem 0;
+    }
+
+    .edu-item .meta {
+      font-size: 0.85rem;
+      color: #3d5f7c;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.5rem;
+      margin-top: 0.2rem;
+    }
+
+    .edu-item .meta span {
+      background: #ecf3f9;
+      padding: 0.1rem 0.9rem;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+
+    .course-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: #1e3e5a;
+    }
+
+    .course-list span {
+      background: #f0f6fe;
+      padding: 0.1rem 0.9rem;
+      border-radius: 30px;
+    }
+
+    .highlight-box {
+      background: #e7f0fa;
+      border-radius: 16px;
+      padding: 0.8rem 1.2rem;
+      margin: 1rem 0 0.5rem;
+      font-size: 0.9rem;
+      border-left: 5px solid #1a4b7a;
+      color: #10344e;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 780px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid #dce6ef;
+      }
+      .header-gradient {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+      .contact-info {
+        text-align: left;
+        width: 100%;
+        border-radius: 30px;
+        padding: 0.6rem 1rem;
+      }
+      .contact-info div {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+      .name-title h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .exp-left {
+        min-width: 100%;
+      }
+      .content {
+        padding: 1.5rem;
+      }
+      .sidebar {
+        padding: 1.5rem;
+      }
+    }
+
+    /* small extra */
+    .separator-dot {
+      opacity: 0.3;
+      margin: 0 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="resume-card">
+
+  <!-- HEADER with personal info -->
+  <div class="header-gradient">
+    <div class="name-title">
+      <h1>Wan Kiasatina Kamilia</h1>
+      <div class="badge">IT Developer (Networking) · Bachelor candidate</div>
+      <div style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8; display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem;">
+        <span>📍 Lot 3596, Kg Mengabang Tengah, 20400 KT</span>
+      </div>
+    </div>
+    <div class="contact-info">
+      <div><span>📞 010-9811180</span> <span class="separator">·</span> <span>✉️ wankiasatinamz@gmail.com</span></div>
+      <div style="font-size:0.85rem; opacity:0.7; margin-top: 4px;">Malay · English (fluent)</div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- SKILLS -->
+      <div class="sidebar-section">
+        <h3>⚡ Skills & strengths</h3>
+        <div class="skill-list">
+          <span class="skill-tag">Open-minded</span>
+          <span class="skill-tag">Independent</span>
+          <span class="skill-tag">Observant</span>
+          <span class="skill-tag">Fast learner</span>
+          <span class="skill-tag">Adaptable</span>
+          <span class="skill-tag">Willing outstation</span>
+          <span class="skill-tag">Works under pressure</span>
+        </div>
+        <div style="margin-top: 1rem;">
+          <span class="skill-tag">MS Office</span>
+          <span class="skill-tag">C++</span>
+          <span class="skill-tag">Cisco Packet Tracer</span>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">MySQL</span>
+        </div>
+      </div>
+
+      <!-- OTHER INFORMATION -->
+      <div class="sidebar-section">
+        <h3>📌 Other info</h3>
+        <div class="extra-item"><span class="emoji-bullet">🏅</span> Head of Department Award · Semester 2 & 4 <span style="font-size:0.75rem; color:#2f5575;">(Ungku Omar Poly)</span></div>
+        <div class="extra-item"><span class="emoji-bullet">🌐</span> Fluent: Malay & English (written/spoken)</div>
+      </div>
+
+      <!-- EXTRA-CURRICULAR -->
+      <div class="sidebar-section">
+        <h3>🎯 Extra-curricular</h3>
+        <div class="activity-item">
+          <strong>Ungku Omar Polytechnic</strong>
+          <span>Ping Pong Club · Consumer Club</span>
+        </div>
+        <div class="activity-item">
+          <strong>Community College KT</strong>
+          <span>Student Representative Committee · Internal Exco</span>
+        </div>
+        <div class="activity-item">
+          <strong>SMK Bukit Besar</strong>
+          <span>Choral Speaking · District level — 1st runner up</span>
+        </div>
+        <!-- (image placeholder from CV, but not rendered) -->
+        <div style="margin-top: 0.5rem; font-size:0.75rem; opacity:0.5; border-top:1px solid #dce6ef; padding-top:0.5rem;">🏆 2015 · District choral speaking</div>
+      </div>
+    </div>
+
+    <!-- RIGHT CONTENT: Experience + Education -->
+    <div class="content">
+
+      <!-- WORKING EXPERIENCE -->
+      <div class="content-section">
+        <h3>💼 Experience <span>4+ roles</span></h3>
+
+        <div class="exp-item">
+          <div class="exp-left">Telekom Malaysia <span class="date">Jul 2022 – Nov 2023</span></div>
+          <div class="exp-right">
+            <div class="title">Assistant Order</div>
+            <div class="org">Kuala Lumpur</div>
+            <div class="desc">Order processing, coordination, and customer support.</div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-left">UniSZA (Intern) <span class="date">Mar 2021 – Jul 2021</span></div>
+          <div class="exp-right">
+            <div class="title">IT Intern</div>
+            <div class="org">Kampus Gong Badak</div>
+            <div class="desc">Networking support, troubleshooting, and system assistance.</div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-left">Chokodok Reggae House <span class="date">Aug 2020 – Sep 2020</span></div>
+          <div class="exp-right">
+            <div class="title">Cashier</div>
+            <div class="org">Ipoh</div>
+            <div class="desc">Handled transactions, customer service, and daily reconciliation.</div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-left">Laksa Peneng Pior 2 <span class="date">Jun 2020 – Jul 2020</span></div>
+          <div class="exp-right">
+            <div class="title">Waitress</div>
+            <div class="desc">Food service, customer relations, and team support.</div>
+          </div>
+        </div>
+
+        <div class="exp-item" style="border-bottom:0; padding-bottom:0;">
+          <div class="exp-left">Ayam Penyet Restaurant <span class="date">Mar 2018 – May 2018</span></div>
+          <div class="exp-right">
+            <div class="title">Part-time Waitress</div>
+            <div class="desc">Service and hospitality.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="content-section">
+        <h3>🎓 Education <span>diploma · cert</span></h3>
+
+        <div class="edu-item">
+          <div class="inst">Ungku Omar Polytechnic</div>
+          <div class="degree">Diploma in Information Technology</div>
+          <div class="meta"><span>2018 – 2021</span> <span>CGPA 3.64</span></div>
+          <div class="course-list">
+            <span>Switching & Routing Essentials</span>
+            <span>Web Design</span>
+            <span>Basic Routing</span>
+            <span>Operating System</span>
+            <span>Connecting WAN</span>
+            <span>Advanced Routing</span>
+            <span>Intro to Network</span>
+          </div>
+          <div class="highlight-box">
+            🏅 Head of Department Award · Semester 2 & 4
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="inst">Community College Kuala Terengganu</div>
+          <div class="degree">Certificate in Fashion and Clothing</div>
+          <div class="meta"><span>2016 – 2018</span> <span>CGPA 3.74</span></div>
+          <div class="course-list">
+            <span>Baju Kurung Pahang</span>
+            <span>Baju Kurung Modern</span>
+            <span>Baju Melayu</span>
+            <span>Long Dress</span>
+          </div>
+        </div>
+
+        <div class="edu-item" style="margin-bottom:0;">
+          <div class="inst">SMK Bukit Besar</div>
+          <div class="degree">Malaysian Certificate of Education (SPM)</div>
+          <div class="meta"><span>2014 – 2015</span> <span>Distinctions: Malay, English, Mathematics, Accounting</span></div>
+        </div>
+      </div>
+
+      <!-- tiny footer note: image placeholder from CV (not rendered) -->
+      <div style="margin-top:0.5rem; font-size:0.7rem; color:#7b96af; border-top:1px solid #eef3f8; padding-top:0.8rem; text-align:right; opacity:0.6;">
+        based on CV · Wan Kiasatina Kamilia · IT Developer (Networking)
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
